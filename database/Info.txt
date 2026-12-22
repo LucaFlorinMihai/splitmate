@@ -1,0 +1,23 @@
+Structură Bază de Date - Proiect Splitmate
+
+Tabelele sunt create de API la prima pornire, prin migrările EF Core din src/Splitmate/Migrations.
+Scripturile de aici nu creează și nu șterg tabele.
+
+Fișiere incluse:
+- Splitmate_DB_Setup.sql: date demo (3 utilizatori, 2 grupuri, 3 cheltuieli). Se rulează după prima pornire a API-ului.
+- Splitmate_DB_Setup.1sql.sql: exemple de interogări pentru balanță. Atenție: conține și un UPDATE care marchează datoria 2 ca achitată.
+- Precheck_StabilizeConstraintsAndExpensePayer.sql: verificare de duplicate, necesară doar pentru baze vechi.
+
+Tabele Principale și Relații:
+1)Users: Stochează datele de identificare ale utilizatorilor (username, email, password).
+2)Groups: Gestionează grupurile create pentru partajarea cheltuielilor.
+3)GroupMembers: Tabel de legătură care implementează lista de membri a fiecărui grup (Many-to-Many).
+4)Expenses: Înregistrează fiecare cheltuială adăugată, asociind-o unui grup specific.
+5)Debts: Stochează datoriile individuale dintre utilizatori (cine datorează cui) și dacă au fost achitate (IsPaid, PaidAt). ExpenseId este 0 pentru datoriile notate manual.
+6)Friends: Gestionează listele de prieteni ale utilizatorilor.
+
+
+Detalii Tehnice:
+-SGBD: Microsoft SQL Server.
+-Tipuri de date: S-a utilizat DECIMAL(18,2) pentru sume (precizie financiară) și NVARCHAR pentru suport Unicode/diacritice.
+-Integritate: Friends și GroupMembers au FOREIGN KEY către Users și Groups. Pentru Expenses și Debts, legăturile sunt verificate în API.

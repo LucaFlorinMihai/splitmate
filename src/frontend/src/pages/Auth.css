@@ -1,0 +1,24 @@
+.auth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; background: var(--paper); }
+.auth-form { display: flex; flex-direction: column; align-items: start; padding: 1.5rem clamp(1.25rem, 5vw, 5rem) 3rem; }
+.auth-form main { display: grid; gap: 1.75rem; width: 100%; max-width: 25rem; margin: auto; padding-top: 2.5rem; }
+.auth-form form { display: grid; gap: 1.15rem; }
+.auth-form .checkbox { margin-block: -0.5rem; }
+.auth-form .button { width: 100%; margin-top: 0.4rem; }
+
+/* Masa, tăiată de marginea ecranului */
+.auth-table { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; container-type: size; }
+.auth-table > div { position: absolute; filter: drop-shadow(10px 20px 16px rgb(24 0 8 / 0.5)); }
+.auth-table svg { width: 100%; height: auto; overflow: visible; }
+.auth-pizza { width: max(86cqi, 62cqb); right: -16cqi; top: -9cqb; }
+.auth-beer { width: 60cqi; left: 36cqi; bottom: 5cqb; transform: rotate(-9deg); }
+.auth-lemonade { width: 25cqi; left: 9cqi; top: 9cqb; }
+.auth-cutlery { width: 17cqi; left: 9cqi; bottom: -4cqb; transform: rotate(-8deg); }
+
+@media (max-width: 52rem) {
+    .auth { grid-template-columns: minmax(0, 1fr); grid-template-rows: 9.5rem 1fr; }
+    .auth-table { position: relative; grid-row: 1; height: auto; container-type: normal; }
+    .auth-pizza { width: 19rem; right: -4rem; top: -3rem; }
+    .auth-beer { width: 12rem; left: 1.500rem; bottom: -1.500rem; }
+    .auth-lemonade, .auth-cutlery { display: none; }
+    .auth-form main { margin: 0; padding-top: 1.75rem; }
+}

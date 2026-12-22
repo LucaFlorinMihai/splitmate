@@ -1,0 +1,19 @@
+@host = http://localhost:7252
+# Copiază aici valoarea "token" din răspunsul de la login.
+@token =
+
+GET {{host}}/health
+
+###
+POST {{host}}/api/User/login
+Content-Type: application/json
+
+{ "email": "andrei@example.com", "password": "parola_secreta_1" }
+
+###
+GET {{host}}/api/Expense
+Authorization: Bearer {{token}}
+
+###
+GET {{host}}/api/Debt/summary
+Authorization: Bearer {{token}}

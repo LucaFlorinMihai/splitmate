@@ -1,0 +1,100 @@
+.home { --gutter: max(clamp(1.25rem, 4.500vw, 4.500rem), (100vw - 90rem) / 2); overflow-x: clip; background: var(--paper); }
+
+/* Tivul feței de masă */
+.home-cloth { position: relative; padding: 0 var(--gutter) 4.5rem; }
+.home-cloth::after, .home-footer::before { content: ''; position: absolute; inset: auto 0 0.8rem; border-top: 2px dashed rgb(255 214 222 / 0.32); pointer-events: none; }
+.home-footer::before { inset: 0.8rem 0 auto; }
+
+.home-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+.dinner-intro h1 { font-size: clamp(2.875rem, 1.6rem + 3.7vw, 4.75rem); line-height: 0.96; letter-spacing: -0.032em; word-spacing: 0.06em; }
+.home-lead { max-width: 28rem; margin: 1.35rem 0 1.75rem; color: var(--on-cloth-soft); font-size: 1.1875rem; }
+
+.home-text { display: grid; gap: 1rem; max-width: 33rem; }
+.home-text h2, .footer-call h2 { font-size: clamp(2rem, 1.4rem + 1.900vw, 3rem); line-height: 1.04; letter-spacing: -0.025em; word-spacing: 0.05em; }
+.home-text p { color: var(--ink-soft); font-size: 1.1875rem; }
+
+/* Fragment din aplicație */
+
+.home-product { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(8rem, 16vh, 11rem) var(--gutter) clamp(4rem, 10vh, 7rem); }
+.preview-window { container: list / inline-size; min-width: 0; padding: 0.75rem; border: 1px solid var(--line); border-radius: 26px; background: var(--page); box-shadow: 0 50px 90px -50px rgb(66 9 26 / 0.45), 0 8px 24px -12px rgb(66 9 26 / 0.12); }
+.preview-window .rows { border: 0; box-shadow: none; background: none; }
+
+/* Weekendul */
+
+.home-weekend { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(3.5rem, 9vh, 6rem) var(--gutter); background: var(--blush); }
+.weekend-list { margin-top: 2rem; }
+.weekend-list li { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid #e6cdd3; --stack-edge: var(--blush); }
+.weekend-list li > div { flex: 1; min-width: 0; }
+.weekend-list .category { background: var(--paper); }
+.weekend-list p { color: var(--ink-soft); font-size: var(--text-s); }
+.weekend-list b { min-width: 6.5rem; font-size: 1.1875rem; text-align: right; }
+
+.home-weekend figure { margin: 0; padding: 1.5rem 1.5rem 1rem; border-radius: 26px; background: var(--paper); }
+.home-weekend figcaption { font-size: var(--text-l); font-weight: 700; letter-spacing: -0.015em; }
+.transfers { position: relative; max-width: 34rem; margin: 0.5rem auto 0; aspect-ratio: 480 / 350; }
+.transfers > svg { width: 100%; height: 100%; }
+.transfers-person, .transfers li { position: absolute; transform: translate(-50%, -50%); }
+.transfers-person { display: grid; justify-items: center; gap: 0.2rem; font-weight: 600; }
+.transfers li { padding: 0.25rem 0.8rem; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; }
+
+/* Bonul scanat */
+
+.home-scan { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; padding: clamp(4rem, 11vh, 8rem) var(--gutter); }
+.scan-photo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 3rem 1.5rem;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #b98055, #8b5632);
+    background-image: repeating-linear-gradient(92deg, rgb(60 25 5 / 0.13) 0 2px, transparent 2px 9px, rgb(255 220 180 / 0.08) 9px 11px, transparent 11px 23px), linear-gradient(135deg, #bd865a, #875230);
+    overflow: hidden;
+}
+/* Colțurile de încadrare ale camerei */
+.scan-photo::after {
+    content: '';
+    position: absolute;
+    inset: 1.75rem clamp(1.5rem, 14%, 6rem);
+    --c: #fff;
+    background:
+        linear-gradient(var(--c) 0 0) 0 0 / 28px 4px, linear-gradient(var(--c) 0 0) 0 0 / 4px 28px,
+        linear-gradient(var(--c) 0 0) 100% 0 / 28px 4px, linear-gradient(var(--c) 0 0) 100% 0 / 4px 28px,
+        linear-gradient(var(--c) 0 0) 0 100% / 28px 4px, linear-gradient(var(--c) 0 0) 0 100% / 4px 28px,
+        linear-gradient(var(--c) 0 0) 100% 100% / 28px 4px, linear-gradient(var(--c) 0 0) 100% 100% / 4px 28px;
+    background-repeat: no-repeat;
+}
+.scan-paper { width: min(15rem, 82%); padding: 1.35rem 1.1rem; background: linear-gradient(176deg, #fff 0 45%, #ece6e4 48%, #fbf9f8 52%); box-shadow: 6px 14px 22px rgb(40 15 5 / 0.45); color: #2b2428; font: 0.9375rem/1.4 'Sometype Mono', ui-monospace, monospace; transform: rotate(-4deg); }
+.scan-paper b { display: block; margin-bottom: 0.8rem; text-align: center; }
+.scan-paper p { display: flex; justify-content: space-between; gap: 1rem; padding: 0.15rem 0.3rem; margin-bottom: 0.3rem; background: rgb(255 211 107 / 0.55); }
+.scan-paper .scan-total { margin: 0.8rem 0 0; padding-block: 0.4rem; background: var(--butter); font-weight: 700; }
+.scan-steps { display: grid; gap: 0.9rem; margin-top: 0.5rem; }
+.scan-steps li { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; }
+.scan-steps svg { flex: none; color: var(--cherry); }
+
+/* Final */
+
+.home-footer { position: relative; padding: clamp(4rem, 11vh, 7rem) var(--gutter) 0; overflow: hidden; }
+.footer-call { position: relative; display: grid; justify-items: start; gap: 1rem; max-width: 32rem; padding-bottom: clamp(4rem, 11vh, 7rem); }
+.footer-call p { color: var(--on-cloth-soft); }
+.footer-plate { position: absolute; right: max(2rem, var(--gutter)); top: 50%; width: clamp(18rem, 34vw, 30rem); filter: drop-shadow(12px 22px 18px rgb(24 0 8 / 0.5)); transform: translateY(-50%) rotate(12deg); }
+.footer-line { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; padding-block: 1.5rem; }
+.footer-line p { color: var(--on-cloth-soft); font-size: var(--text-s); }
+.footer-line:only-of-type { padding-top: 0; }
+
+@media (max-width: 60rem) {
+    .home-product, .home-weekend, .home-scan { grid-template-columns: minmax(0, 1fr); }
+    .home-scan .home-text { grid-row: 1; }
+}
+
+@media (max-width: 40rem) {
+    .home-cloth { padding-bottom: 3rem; }
+    .home-header { padding-block: 0.9rem; }
+    .preview-window { padding: 0.4rem; border-radius: 22px; }
+    .home-weekend figure { margin-inline: -0.5rem; padding-inline: 0.75rem; }
+    .weekend-list b { min-width: 5rem; font-size: var(--text-m); }
+    .weekend-list li { gap: 0.7rem; }
+    .footer-plate { right: -5rem; top: auto; bottom: 1rem; width: 17rem; transform: rotate(12deg); }
+    .footer-call { padding-bottom: 14rem; }
+    .footer-line { flex-direction: column; align-items: start; padding-bottom: 2rem; }
+    .footer-line p { max-width: 10rem; }
+}

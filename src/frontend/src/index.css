@@ -1,0 +1,312 @@
+/* SplitMate
+   Tema este masa de după cină: o față de masă vișinie, farfurii albe și bonul lângă ele.
+   Vișiniul apare pe „pânză” (.cloth) și pe butonul principal. Restul interfeței stă liniștit,
+   pe alb. Culorile vii aparțin oamenilor (--tone) și apar doar pe avatare și pe linii subțiri. */
+
+:root {
+    --cherry: #5b0f26;
+    --cherry-deep: #42091a;
+    --cherry-lit: #7a1a38;
+    --blush: #f8e9ec;
+    --page: #faf6f7;
+    --paper: #ffffff;
+    --ink: #2a0e17;
+    --ink-soft: #6d525b;
+    --line: #ecdfe2;
+    --control-line: #98808a;
+    --butter: #ffd36b;
+    --on-cloth: #fff4f5;
+    --on-cloth-soft: #ebc6cf;
+    --focus: #2460c4;
+    --danger: #b3261e;
+    --positive: #1f6b46;
+    --owed: #9a4310;
+
+    --text-xs: 0.8125rem;
+    --text-s: 0.9375rem;
+    --text-m: 1.0625rem;
+    --text-l: 1.3125rem;
+    --text-xl: 1.75rem;
+    --text-xxl: clamp(2.125rem, 1.5rem + 2.4vw, 3.25rem);
+
+    --radius-s: 8px;
+    --radius-m: 12px;
+    --radius-l: 20px;
+    --lift: 0 1px 2px rgb(66 9 26 / 0.05), 0 10px 28px -14px rgb(66 9 26 / 0.18);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+
+    color-scheme: light;
+}
+
+[data-tone] { --tone-ink: #1c070f; }
+[data-tone='0'] { --tone: #dd9d12; }
+[data-tone='1'] { --tone: #3f74d1; --tone-ink: #ffffff; }
+[data-tone='2'] { --tone: #ec7f5c; }
+[data-tone='3'] { --tone: #00897b; }
+[data-tone='4'] { --tone: #c064ae; }
+[data-tone='5'] { --tone: #5f8f1f; }
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body,
+h1, h2, h3, p, ul, ol, dl, dd, fieldset, legend, pre { margin: 0; padding: 0; }
+
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img, svg { display: block; max-width: 100%; }
+
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: 'Familjen Grotesk Variable', 'Familjen Grotesk', 'Segoe UI', sans-serif;
+    font-size: var(--text-m);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; overflow-wrap: anywhere; }
+h1 { font-size: var(--text-xxl); font-weight: 700; letter-spacing: -0.025em; word-spacing: 0.05em; }
+h2 { font-size: var(--text-l); font-weight: 700; letter-spacing: -0.015em; }
+h3 { font-size: var(--text-m); font-weight: 600; line-height: 1.3; }
+
+a { color: inherit; text-underline-offset: 0.2em; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.cloth :focus-visible { outline-color: var(--butter); }
+h1:focus-visible { outline: none; } /* primește focus doar din cod, după o ștergere */
+
+.amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Pânza: țesătură fină și lumină din stânga-sus, ca pe obiectele de pe ea. */
+.cloth {
+    background-color: var(--cherry);
+    background-image:
+        radial-gradient(90% 120% at 12% 0%, rgb(255 170 160 / 0.2), transparent 62%),
+        radial-gradient(70% 90% at 100% 100%, rgb(30 0 10 / 0.4), transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='t' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .55' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .2 -.078'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23t)'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='t' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .012' numOctaves='2' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .42 -.15'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23t)'/%3E%3C/svg%3E");
+    color: var(--on-cloth);
+}
+
+/* Logo */
+
+.logo { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; }
+.logo-a { fill: var(--cherry); }
+.logo-b { fill: #dd9d12; }
+.cloth .logo-a { fill: #fff; }
+.cloth .logo-b { fill: var(--butter); }
+a:has(> .logo) { text-decoration: none; }
+
+/* Butoane */
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.15rem;
+    border: 1px solid #d9c6cc;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.button svg { flex: none; }
+.button:not(:disabled):active { transform: scale(0.97); }
+.button-primary { background: var(--cherry); border-color: var(--cherry); color: #fff; }
+.button-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.button-butter { background: var(--butter); border-color: var(--butter); color: var(--ink); }
+.button-ghost { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.3); color: var(--on-cloth); }
+.button-quiet-danger { border-color: transparent; background: transparent; color: var(--danger); }
+.button-large { min-height: 3.375rem; padding-inline: 1.75rem; font-size: 1.125rem; }
+.button:disabled { background: #f1e8ea; border-color: #f1e8ea; color: #7d656d; }
+
+.link-danger {
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: none;
+    color: var(--danger);
+    font-size: var(--text-s);
+    font-weight: 600;
+}
+
+@media (hover: hover) {
+    .button:not(:disabled):hover { background: var(--blush); border-color: #cdb2ba; }
+    .button-primary:not(:disabled):hover { background: var(--cherry-lit); border-color: var(--cherry-lit); }
+    .button-danger:not(:disabled):hover { background: #8f1c16; border-color: #8f1c16; }
+    .button-butter:not(:disabled):hover { background: #ffdf92; border-color: #ffdf92; }
+    .button-ghost:not(:disabled):hover { background: rgb(255 255 255 / 0.18); border-color: rgb(255 255 255 / 0.5); }
+    .link-danger:hover { text-decoration: underline; }
+}
+
+/* Câmpuri */
+
+.field { display: grid; gap: 0.4rem; align-content: start; min-width: 0; }
+.field > label, fieldset > legend { font-size: var(--text-s); font-weight: 600; }
+.hint { color: var(--ink-soft); font-size: var(--text-s); }
+
+.input {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-m);
+    background-color: var(--paper);
+}
+
+.input::placeholder { color: #7d656d; opacity: 1; }
+select.input {
+    padding-right: 2.5rem;
+    appearance: none;
+    background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%232a0e17' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 1rem center;
+    text-overflow: ellipsis;
+}
+
+.money-input { position: relative; display: block; }
+.money-input .input { padding-right: 2.9rem; font-variant-numeric: tabular-nums; font-weight: 600; }
+.money-input span { position: absolute; right: 0.95rem; top: 50%; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+
+.checkbox { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; }
+input[type='checkbox'], input[type='radio'] { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--cherry); flex: none; }
+
+/* Comutator între două variante, pe butoane radio native. */
+.switch { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--blush); }
+.switch label { position: relative; display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1.15rem; border-radius: 999px; font-weight: 600; cursor: pointer; }
+.switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.switch label:has(:checked) { background: var(--paper); box-shadow: 0 1px 4px rgb(66 9 26 / 0.22); }
+.switch label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+fieldset > legend + .switch { margin-top: 0.4rem; }
+
+.people-picker > legend { margin-bottom: 0.4rem; }
+.people-picker-options { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.person-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    max-width: 100%;
+    padding: 0.3rem 1rem 0.3rem 0.4rem;
+    border: 1px solid #d9c6cc;
+    border-radius: 999px;
+    background: var(--paper);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.person-toggle input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.person-toggle > span:last-of-type { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.person-toggle:has(:checked) { background: var(--blush); border-color: var(--cherry); }
+.person-toggle:not(:has(:checked)) { color: var(--ink-soft); }
+.person-toggle:not(:has(:checked)) .mark { filter: grayscale(1); opacity: 0.45; }
+.person-toggle:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.form-error, .dialog-error { padding: 0.7rem 1rem; border-radius: var(--radius-m); background: #fdecea; color: #8f1c16; font-weight: 600; }
+.form-success { color: var(--positive); font-weight: 600; }
+.form-error:empty, .form-success:empty, .dialog-error:empty { display: none; }
+
+/* Oameni */
+
+.mark {
+    --size: 2.25rem;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--tone);
+    color: var(--tone-ink);
+    font-size: calc(var(--size) * 0.42);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.mark[data-size='s'] { --size: 1.75rem; }
+.mark[data-size='l'] { --size: 3rem; }
+
+.stack { display: inline-flex; flex: none; }
+.stack .mark, .stack-more { box-shadow: 0 0 0 2px var(--stack-edge, var(--paper)); }
+.stack .mark + .mark, .stack-more { margin-left: -0.25rem; }
+.stack-more { display: inline-grid; place-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 0.35rem; border-radius: 999px; background: var(--blush); font-size: 0.75rem; font-weight: 700; }
+
+/* O sumă împărțită: linia arată proporțiile, lista de sub ea spune cifrele. */
+
+.split { display: grid; gap: 0.85rem; min-width: 0; }
+.split-line { display: flex; gap: 3px; height: 0.625rem; }
+.split-line i { flex: 1 1 0; min-width: 4px; border-radius: 3px; background: var(--tone); transition: flex-grow 320ms var(--ease-move); }
+.split-line i:first-child { border-radius: 999px 3px 3px 999px; }
+.split-line i:last-child { border-radius: 3px 999px 999px 3px; }
+.split-line i:only-child { border-radius: 999px; }
+.split-people { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
+.split-people li { display: flex; align-items: center; gap: 0.5rem; min-width: 0; font-size: var(--text-s); }
+.split-people b { font-weight: 700; }
+
+/* Fereastră modală */
+
+.dialog {
+    width: min(31rem, calc(100vw - 1.5rem));
+    max-height: calc(100dvh - 1.5rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-l);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 30px 80px -20px rgb(42 14 23 / 0.6);
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.dialog[data-wide] { width: min(42rem, calc(100vw - 1.5rem)); }
+.dialog::backdrop { background: rgb(42 14 23 / 0.55); }
+.dialog form { display: grid; gap: 1.35rem; padding: 1.75rem; }
+.dialog h2 { font-size: var(--text-xl); letter-spacing: -0.025em; }
+.dialog-body { display: grid; gap: 1.35rem; min-width: 0; }
+.dialog-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin: 0 -1.75rem -1.75rem;
+    padding: 1rem 1.75rem;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dialog[open] { animation: dialog-in 220ms var(--ease-out); }
+    @keyframes dialog-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+.not-found { display: grid; justify-items: start; gap: 1rem; max-width: 40rem; padding: 15vh 1.5rem; }
