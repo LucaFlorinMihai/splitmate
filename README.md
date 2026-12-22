@@ -1,34 +1,66 @@
 # SplitMate
 
-Aplicație pentru împărțirea cheltuielilor între prieteni, colegi de apartament și grupuri de vacanță.
-Notezi cine a plătit și cine participă, iar aplicația ține minte cine cui are de dat.
+SplitMate is a web app for splitting shared expenses with friends, flatmates and travel groups.
+You record who paid and who took part, and it keeps track of who owes whom, down to the cent.
 
-- `src/Splitmate`: API în ASP.NET Core 8, Entity Framework Core, SQL Server
-- `src/frontend`: interfața în React
-- `tests/Splitmate.Tests`: teste automate pentru API (xUnit)
-- `database`: date demo și interogări utile
+![SplitMate home page: a dinner table with a receipt that shows what each person owes](docs/screenshots/home.jpg)
 
-## Pornire locală
+The interface is in Romanian and amounts are in lei (RON).
 
-Ai nevoie de .NET 8 SDK (sau mai nou), Node.js LTS și SQL Server LocalDB, care vine cu Visual Studio 2022
-(workload-ul `ASP.NET and web development`).
+## Features
 
-### 1. API-ul
+- **Groups and friends.** Add friends by email and organise expenses by flat, trip or night out.
+- **Equal or per-item splits.** Divide a bill evenly, or assign each item on the receipt to the people who had it.
+- **Receipt scanning.** Upload a photo and Tesseract OCR suggests the items and prices for you to review.
+- **Balances.** See what each person owes you and what you owe them, as one net amount per person.
+- **Settling up.** Mark debts as paid, look them up in the history, or undo a payment.
+- **Monthly overview.** Your share of the last six months, broken down by category.
+- **Desktop and mobile layouts.**
+
+| Expenses and balance | Splitting a receipt by item |
+| --- | --- |
+| ![Expenses page with the balance, expense list and monthly chart](docs/screenshots/expenses.jpg) | ![Dialog where each receipt item is assigned to people](docs/screenshots/split-by-item.jpg) |
+
+![Groups page with three groups](docs/screenshots/groups.jpg)
+
+## Tech stack
+
+| Part | Technologies |
+| --- | --- |
+| API | ASP.NET Core 8, Entity Framework Core 8, SQL Server, Tesseract OCR, Swagger |
+| Web app | React 19, React Router 6, Create React App, plain CSS |
+| Tests | xUnit, React Testing Library |
+
+## Getting started
+
+### Prerequisites
+
+- Windows. The default setup uses SQL Server LocalDB, which only runs there.
+- [.NET SDK](https://dotnet.microsoft.com/download) 8 or later, with the .NET 8 runtime
+- [Node.js](https://nodejs.org/) LTS
+- [SQL Server Express LocalDB](https://learn.microsoft.com/sql/database-engine/configure-windows/sql-server-express-localdb),
+  also included in the Visual Studio 2022 workload "ASP.NET and web development"
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/LucaFlorinMihai/splitmate.git
+cd splitmate
+```
+
+### 2. Start the API
 
 ```bash
 cd src/Splitmate
 dotnet run --launch-profile http
 ```
 
-Sau deschide `src/Splitmate/SplitmateAPI.sln` în Visual Studio și apasă `F5`.
+On first run the API creates the `SplitmateDb` database and its tables. It listens on `http://localhost:7252`, with
+Swagger UI at `http://localhost:7252/swagger`.
 
-La prima pornire, API-ul creează singur baza `SplitmateDb` și tabelele, iar la următoarele aplică migrările noi.
-Nu trebuie rulat niciun script înainte. API-ul răspunde pe `http://localhost:7252`, iar Swagger pe
-`http://localhost:7252/swagger`.
+### 3. Start the web app
 
-### 2. Interfața
-
-În alt terminal:
+In a second terminal, from the repository root:
 
 ```bash
 cd src/frontend
@@ -36,24 +68,33 @@ npm install
 npm start
 ```
 
-Se deschide pe `http://localhost:3000`. API-ul și interfața trebuie să ruleze în același timp.
+Open `http://localhost:3000` and create an account.
 
-### 3. Date demo (opțional)
+### 4. Load sample data (optional)
 
-După ce API-ul a pornit cel puțin o dată, rulează `database/Splitmate_DB_Setup.sql` în SSMS, conectat la
-`(localdb)\MSSQLLocalDB`. Scriptul doar adaugă date, nu șterge nimic. Apoi intră în cont cu:
+Once the API has started at least once, run this from the repository root:
 
-| Email | Parolă |
+```bash
+sqlcmd -E -S "(localdb)\MSSQLLocalDB" -i database/Splitmate_DB_Setup.sql
+```
+
+You can also run the script in SQL Server Management Studio. It only adds data, and does nothing if the sample
+accounts already exist.
+
+| Email | Password |
 | --- | --- |
 | `andrei@example.com` | `parola_secreta_1` |
 | `elena@example.com` | `parola_secreta_2` |
 | `cristi@example.com` | `parola_secreta_3` |
 
-## Teste
+These accounts are for local use only. Do not load them into a public deployment.
+
+## Running the tests
+
+From the repository root:
 
 ```bash
-cd tests/Splitmate.Tests
-dotnet test
+dotnet test tests/Splitmate.Tests
 ```
 
 ```bash
@@ -61,52 +102,71 @@ cd src/frontend
 npm test
 ```
 
-Testele API folosesc o bază de date în memorie, deci nu ating datele reale.
+The API tests use an in-memory database, so they never touch your local data.
 
-## Reguli de funcționare
+## Project structure
 
-- **Cont.** Toate rutele, în afară de înregistrare, login și `/health`, cer antetul `Authorization: Bearer <token>`.
-  Token-ul vine din răspunsul de la login și este valabil 7 zile. În Swagger se pune la butonul „Authorize”.
-- **Vizibilitate.** Fiecare vede doar grupurile lui, cheltuielile din ele și datoriile în care apare.
-  Prietenii se adaugă după email.
-- **Împărțire.** Suma se împarte egal, în bani întregi. Banii rămași merg câte unul la primii participanți, deci
-  părțile adunate dau mereu exact suma. Un bon se poate împărți și pe produse.
-- **Modificare.** Dacă schimbi suma unei cheltuieli, participanții rămân aceiași. Suma nu se mai poate schimba după
-  ce o parte din datorii au fost achitate.
-- **Achitare.** O datorie achitată trece în Istoric, de unde achitarea poate fi anulată.
-- **Ștergere.** Un grup se poate șterge doar dacă nu are datorii neachitate.
-
-## Configurare în Azure
-
-API (App Service, Configuration):
-
-| Variabilă | Valoare |
-| --- | --- |
-| `ConnectionStrings__DefaultConnection` | connection string-ul Azure SQL |
-| `Cors__AllowedOrigins__0` | adresa interfeței, de exemplu `https://your-frontend.azurestaticapps.net` |
-
-`Cors__AllowedOrigins__0` este obligatoriu: API-ul refuză cererile din browser venite de la alte adrese.
-
-Interfața (la build): `REACT_APP_API_BASE_URL=https://<api-app>.azurewebsites.net/api`
-
-## Migrări
-
-API-ul aplică migrările la pornire. Pentru o migrare nouă:
-
-```bash
-cd src/Splitmate
-dotnet ef migrations add NumeMigrare
+```text
+src/Splitmate/          ASP.NET Core API: controllers, services, models, EF Core migrations
+src/frontend/           React app
+tests/Splitmate.Tests/  API and unit tests
+database/               Sample data and helper SQL scripts
+docs/screenshots/       Images used in this README
 ```
 
-Dacă baza este mai veche decât migrarea `StabilizeConstraintsAndExpensePayer`, rulează întâi
-`database/Precheck_StabilizeConstraintsAndExpensePayer.sql` și rezolvă duplicatele de email sau nume.
+## How it works
 
-## Probleme frecvente
+- **Rounding.** Amounts are split in whole cents. Leftover cents go one each to the first participants, so the shares
+  always add up to the exact total.
+- **Privacy.** You only see your own groups, their expenses and the debts you are part of.
+- **Editing.** Once one of its debts has been paid, an expense can no longer be deleted or have its amount changed.
+- **Deleting groups.** A group can only be deleted when it has no unpaid debts.
+- **Categories.** They are guessed from the expense description with Romanian keywords, and are not stored in the
+  database.
+- **Receipt scanning.** It uses the English Tesseract model and accepts JPG, PNG, BMP and TIFF files up to 10 MB.
+  Results depend on the photo, so check them before saving.
 
-- **„Serverul nu răspunde” în interfață**: API-ul nu rulează pe `http://localhost:7252`.
-- **Eroare CORS în consola browserului**: adresa interfeței lipsește din `Cors:AllowedOrigins`.
-- **`There is already an object named 'Debts'` la pornirea API-ului**: tabelele au fost create cu versiunea veche a
-  scriptului SQL. Dacă nu ai date de păstrat, șterge baza `SplitmateDb` și pornește din nou API-ul.
-- **`Cannot find module ... react-scripts.js`**: calea proiectului conține `&`, care strică scurtăturile npm pe Windows. Scripturile din
-  `package.json` evită problema, deci folosește `npm start`, nu `npx react-scripts start`.
-- **Portul 3000 sau 7252 este ocupat**: oprește procesul care îl folosește.
+## API
+
+All endpoints are under `/api`. Everything except registration and login needs an `Authorization: Bearer <token>`
+header. The token comes from the login response and is valid for 7 days. Passwords are stored as hashes.
+
+| Route | Purpose |
+| --- | --- |
+| `/api/User` | Registration, login, profile and password |
+| `/api/Friends` | List, add and remove friends |
+| `/api/Group` | Groups and their members |
+| `/api/Expense` | Expenses, including itemised receipts |
+| `/api/Debt` | Debts, balance summary, payments and history |
+| `/api/Ocr/scan` | Read the items from a receipt photo |
+
+`GET /health` reports whether the service is up and needs no token. The full reference is in Swagger UI, which is
+available in development only.
+
+## Configuration
+
+Local development needs no configuration. For a deployment, set these values:
+
+| Where | Variable | Value |
+| --- | --- | --- |
+| API | `ConnectionStrings__DefaultConnection` | SQL Server connection string |
+| API | `Cors__AllowedOrigins__0` | Address of the web app, such as `https://app.example.com` |
+| Web app, at build time | `REACT_APP_API_BASE_URL` | Address of the API, such as `https://api.example.com/api` |
+
+Keep connection strings in environment variables or a secret store, never in the repository.
+
+The API applies pending migrations when it starts. To add one, install the
+[EF Core tools](https://learn.microsoft.com/ef/core/cli/dotnet), then run this from `src/Splitmate`:
+
+```bash
+dotnet ef migrations add MigrationName
+```
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| The app says "Serverul nu răspunde" (the server is not responding) | Check that the API is running on `http://localhost:7252`. |
+| CORS error in the browser console | Add the web app's address to `Cors:AllowedOrigins`. |
+| `There is already an object named 'Debts'` when the API starts | The tables come from an old version of the SQL script. If you do not need the data, drop `SplitmateDb` and restart the API. |
+| Port 3000 or 7252 is in use | Stop the process that is using it. |
